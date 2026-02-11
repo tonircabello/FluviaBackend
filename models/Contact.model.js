@@ -18,6 +18,11 @@ const contactSchema = new Schema(
       trim: true,
       default: ''
     },
+    telefono: {
+      type: String,
+      trim: true,
+      default: ''
+    },
     mensaje: {
       type: String,
       required: [true, 'El mensaje es requerido.'],

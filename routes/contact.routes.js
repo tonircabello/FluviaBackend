@@ -11,7 +11,7 @@ const sanitizeString = (str) => {
 // POST /api/contact - Crear nuevo contacto
 router.post("/", async (req, res, next) => {
   try {
-    const { nombre, email, empresa, mensaje } = req.body;
+    const { nombre, email, empresa, telefono, mensaje } = req.body;
 
     // Validación de tipos (prevenir NoSQL injection)
     if (typeof nombre !== 'string' || typeof email !== 'string' || typeof mensaje !== 'string') {
@@ -39,6 +39,7 @@ router.post("/", async (req, res, next) => {
       nombre: sanitizeString(nombre),
       email: validator.normalizeEmail(email),
       empresa: empresa ? sanitizeString(empresa) : '',
+      telefono: telefono ? sanitizeString(telefono) : '',
       mensaje: sanitizeString(mensaje)
     };
 
